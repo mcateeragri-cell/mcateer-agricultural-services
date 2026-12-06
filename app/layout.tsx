@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import MobileBar from "@/components/MobileBar";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
+import {Top,Bottom} from "@/components/SiteChrome";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -45,6 +42,6 @@ export default function RootLayout({children}:{children:React.ReactNode}){
 
   return <html lang="en-GB"><body>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(businessSchema)}}/>
-    <Header/><main>{children}</main><Footer/><WhatsAppFloat/><MobileBar/>
+    <Top/><main>{children}</main><Bottom/>
   </body></html>;
 }

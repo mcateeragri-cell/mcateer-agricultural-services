@@ -1,11 +1,16 @@
+'use client';
+import {usePathname} from 'next/navigation';
+import "./header-fit.css";
 import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, Phone, Send } from "lucide-react";
 import { site } from "@/lib/site";
 
 export default function Header() {
+  const path=usePathname();
+  if(path==='/shop'||path.startsWith('/shop/')) return null;
   return (
-    <header className="nav">
+    <header className="nav fittedNav">
       <div className="container navin">
         <Link href="/" className="brand brandLogo" aria-label={`${site.name} home`}>
           <Image
@@ -18,6 +23,7 @@ export default function Header() {
           />
         </Link>
 
+        <Link href="/shop" className="btn shopNav">Parts Store</Link>
         <nav className="links" aria-label="Main navigation">
           <Link href="/agricultural-repairs">Agricultural</Link>
           <Link href="/plant-repairs">Plant</Link>

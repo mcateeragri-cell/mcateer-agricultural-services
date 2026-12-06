@@ -1,0 +1,1 @@
+export default function Page(){return <div className="container shop"><h1>Thank you for your order</h1><p>Your payment is being verified. Please retain your Stripe receipt and contact our office if you have questions.</p><a className="btn" href="/shop">Return to shop</a></div>}
