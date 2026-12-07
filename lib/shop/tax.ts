@@ -1,0 +1,7 @@
+import {db} from './db';
+export type TaxMode='reference'|'registered'|'unregistered';
+export async function sellerProfile(){const id=process.env.SHOP_SELLER_PROFILE_ID;if(!id||!/^[0-9a-f-]{36}$/i.test(id))return null;const [seller]=await db(`shop_business_profiles?id=eq.${id}`);return seller??null;}
+export function taxMode(seller:any):TaxMode{return process.env.SHOP_TAX_REVIEWED==='true'&&seller?.company_number&&seller?.registered_office?(seller.vat_status==='unregistered'?'unregistered':seller.vat_status==='registered'&&seller.vat_number?'registered':'reference'):'reference';}
+export function netFromReference(pence:number){return Math.round(pence/1.2)}
+export function ukPrice(reference:number,mode:TaxMode){return mode==='unregistered'?netFromReference(reference):reference;}
+export async function checkIrishVat(number:string){try{const response=await fetch('https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({countryCode:'IE',vatNumber:number.slice(2)}),signal:AbortSignal.timeout(8000),cache:'no-store'});if(!response.ok)return {status:'unavailable'};const d=await response.json();return {status:d.valid===true?'valid':d.valid===false&&d.userError==='INVALID'?'invalid':'unavailable',checked_at:new Date().toISOString(),request_identifier:typeof d.requestIdentifier==='string'?d.requestIdentifier:null};}catch{return {status:'unavailable'};}}

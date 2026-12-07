@@ -1,0 +1,7 @@
+-- Apply before installing V5. No live rates are seeded.
+alter table public.shop_products add column if not exists weight_kg numeric check(weight_kg>0), add column if not exists length_cm numeric check(length_cm>0), add column if not exists width_cm numeric check(width_cm>0), add column if not exists height_cm numeric check(height_cm>0), add column if not exists shipping_class text not null default 'quote' check(shipping_class in ('parcel','heavy','quote','pallet'));
+alter table public.shop_orders add column if not exists delivery_pence integer, add column if not exists delivery_service text, add column if not exists delivery_postcode text, add column if not exists delivery_cost_pence integer;
+create table if not exists public.shop_shipping_rates(id uuid primary key default gen_random_uuid(),name text not null,zone text not null check(zone in ('NI','GB','remote')),max_kg numeric not null check(max_kg>0),max_length_cm numeric not null check(max_length_cm>0),max_width_cm numeric not null check(max_width_cm>0),max_height_cm numeric not null check(max_height_cm>0),price_pence integer not null check(price_pence>=0),free_above_pence integer check(free_above_pence>=0),active boolean not null default false);
+alter table public.shop_shipping_rates enable row level security;
+revoke all on public.shop_shipping_rates from anon,authenticated;
+grant select,insert,update on public.shop_shipping_rates to service_role;
