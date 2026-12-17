@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import "./globals.css";
 import {Top,Bottom} from "@/components/SiteChrome";
@@ -43,5 +44,6 @@ export default function RootLayout({children}:{children:React.ReactNode}){
   return <html lang="en-GB"><body>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(businessSchema)}}/>
     <Top/><main>{children}</main><Bottom/>
+  <Analytics />
   </body></html>;
 }
