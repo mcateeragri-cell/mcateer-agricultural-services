@@ -14,3 +14,6 @@
 @media(min-width:1700px){.retailProducts{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:760px){.retailLayout{grid-template-columns:minmax(0,1fr);gap:12px}.retailShop .retailFilterToggle{display:flex;align-items:center;gap:8px;justify-content:center}.retailFilters{display:none;position:static;max-height:none}.retailFilters.filtersOpen{display:grid}.retailProducts{grid-template-columns:repeat(2,minmax(0,1fr))}.retailProductInfo{padding:10px}.retailProductInfo .retailPrimary{padding:10px 5px}.partsMain{grid-template-columns:minmax(0,160px) minmax(0,1fr)}}
 @media(max-width:360px){.retailProducts{grid-template-columns:minmax(0,1fr)}}
+/* Category labels: keep the three cards and allow text to wrap on small screens. */
+.retailFeatures span svg{flex-shrink:0}
+@media(max-width:480px){.retailFeatures span{overflow-wrap:anywhere}.retailFeatures span svg{display:none}}
