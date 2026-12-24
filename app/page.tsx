@@ -3,7 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight, CalendarClock, CheckCircle2, Clock3, Gauge, HardHat,
   MapPinned, ShieldCheck, Snowflake, Tractor, Wrench, Zap, Building2,
-  Users, ClipboardCheck
+  Users, ClipboardCheck, ShoppingCart
 } from "lucide-react";
 import ContactActions from "@/components/ContactActions";
 import WorkGallery from "@/components/WorkGallery";
@@ -33,6 +33,11 @@ export default function Home(){return <>
       <div className="eyebrow"><span className="eyebrowLine"/> Agricultural & Plant Engineering</div>
       <h1>Machinery down?<br/><span>We get it moving.</span></h1>
       <p className="heroLead">Mobile repairs, servicing, diagnostics and flexible technician cover for agricultural and plant machinery — from urgent field breakdowns to dealer staffing support.</p>
+      <Link href="/shop" className="btn shopCta heroShopCta">
+        <span className="shopCtaIcon"><ShoppingCart size={23} aria-hidden="true"/></span>
+        <span className="shopCtaCopy"><strong>Shop Parts Online</strong><small>UK &amp; Ireland delivery</small></span>
+        <ArrowRight className="shopCtaArrow" size={19} aria-hidden="true"/>
+      </Link>
       <ContactActions/>
       <div className="heroProof">
         <div><ShieldCheck size={19}/><span>Mobile engineering support</span></div>

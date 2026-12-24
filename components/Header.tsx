@@ -3,7 +3,7 @@ import {usePathname} from 'next/navigation';
 import "./header-fit.css";
 import Image from "next/image";
 import Link from "next/link";
-import { MessageCircle, Phone, Send } from "lucide-react";
+import { MessageCircle, Phone, Send, ShoppingCart, ArrowRight } from "lucide-react";
 import { site } from "@/lib/site";
 
 export default function Header() {
@@ -23,7 +23,11 @@ export default function Header() {
           />
         </Link>
 
-        <Link href="/shop" className="btn shopNav">Parts Store</Link>
+        <Link href="/shop" className="btn shopNav shopCta">
+          <span className="shopCtaIcon"><ShoppingCart size={23} aria-hidden="true"/></span>
+          <span className="shopCtaCopy"><strong>Shop Parts Online</strong><small>Agricultural &amp; Plant Parts</small></span>
+          <ArrowRight className="shopCtaArrow" size={19} aria-hidden="true"/>
+        </Link>
         <nav className="links" aria-label="Main navigation">
           <Link href="/agricultural-repairs">Agricultural</Link>
           <Link href="/plant-repairs">Plant</Link>
